@@ -11,7 +11,7 @@ MinIO is not deployed. SmartStore (and, for C3 and M4, the App Framework) uses a
 5. **Credentials:**
    - Static keys: create the `s3-secret` in section 4 from a dedicated IAM user's keys (`s3_access_key`, `s3_secret_key`). Never reuse another account's keys.
    - Identity: an IAM role bound to the pods (IRSA on EKS) or an instance profile. The `secretRef` lines are omitted in the values files; confirm in the docs that SmartStore accepts this.
-6. **Check:** list the prefix with the AWS CLI (`aws s3 ls s3://<BUCKET>/smartstore/`) in place of the `mc` commands in later sections.
+6. **Check:** list the prefix with the AWS CLI (`aws s3 ls s3://<BUCKET>/smartstore/`) in place of the MinIO `mc` and `curl` commands in later sections.
 
 Replace in the values files: `<ENDPOINT>`, `<PROVIDER>`, `<STORAGE_TYPE>`, `<BUCKET>`.
 

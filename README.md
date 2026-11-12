@@ -74,6 +74,6 @@ The 20 tests check that every combination of environment, platform, backend and 
 
 ## Known gaps
 
-- On cloud backends the tests and checklist sections still mention MinIO and `mc` in a few commands; fix them by hand.
+- On cloud backends, some commands still assume MinIO and must be replaced by hand: the App Framework upload (section 8, steps 3 and 4: the MinIO `port-forward`, the `curl` upload and listing), the SmartStore check in the S1 tests (section 9, `mc ls`), and the SmartStore check in the C3 checklist (section 10, item 5, which reads the `minio-creds` secret). The assembler reports how many MinIO mentions remain.
 - Azure Blob as a SmartStore backend is not offered: support for the release in use is unconfirmed.
 - Nothing beyond the S1 and C3 paths on K3s with MinIO has been run on a real cluster. HEC and S2S on C3 are optional and not run.

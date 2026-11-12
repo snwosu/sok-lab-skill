@@ -211,8 +211,8 @@ def build(answers):
                     text = text.replace(
                         "## 8. App Framework test (C3 and M4)",
                         "## 8. App Framework test (C3 and M4)\n\n> With a real object store, upload the test app to "
-                        "`<BUCKET>/apps/base/` using your provider's CLI. The MinIO `port-forward` and `mc` commands "
-                        "below do not apply; keep the app build steps.", 1)
+                        "`<BUCKET>/apps/base/` using your provider's CLI. The MinIO `port-forward`, `curl` upload and "
+                        "listing commands below do not apply; keep the app build steps.", 1)
         sections.append(text.strip())
 
     text = "\n\n".join(head) + "\n\n---\n\n" + "\n\n---\n\n".join(sections) + "\n"

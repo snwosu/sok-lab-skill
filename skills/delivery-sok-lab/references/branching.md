@@ -19,7 +19,7 @@ The baseline (non-production, `k3s`, `minio`, `s1`) and the C3 path on the same 
 
 ## Known gaps in the assembler
 
-- The tests module (section 9) and the checklist (section 10) still mention `mc` and MinIO in a few commands; the assembler reports how many mentions remain and they are fixed by hand.
+- On cloud backends, some commands still assume MinIO and must be replaced by hand: the App Framework upload (section 8, steps 3 and 4: the MinIO `port-forward`, the `curl` upload and listing), the SmartStore check in the S1 tests (section 9, `mc ls`), and the SmartStore check in the C3 checklist (section 10, item 5, which reads the `minio-creds` secret). The assembler reports how many MinIO mentions remain.
 - Provider values (`provider`, `storageType`) for AWS and GCS, the GCS credential key name, and OpenShift security context requirements are not confirmed; they stay placeholders or `[UNVERIFIED]` until read from the SOK docs for the release in use.
 - Section numbers are kept from the baseline so cross-references hold; omitted sections are listed at the top of the output.
 
