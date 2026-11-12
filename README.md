@@ -2,7 +2,7 @@
 
 A Claude Code skill that generates a **Splunk Operator for Kubernetes (SOK)** runbook (S1 standalone, C3 or M4, installed with Helm) for the situation at hand. It interviews the user first, then assembles the runbook from modules.
 
-Status: **draft, version 0.1.0.** Only the baseline path has been run on a real host. Everything else is marked `[UNVERIFIED]` in the generated output.
+Status: **draft, version 0.2.0.** The baseline path and the C3 path have been run on a real host. Everything else is marked `[UNVERIFIED]` in the generated output.
 
 ## What it asks
 
@@ -22,7 +22,8 @@ The full interview is in [`skills/delivery-sok-lab/references/intake.md`](skills
 | Branch | State |
 |---|---|
 | Non-production, K3s, MinIO, S1 | **Run on a lab host** with SOK 3.2.0: operator install, MinIO, S1 Standalone `Ready`, UI reached through an SSH tunnel |
-| C3, M4 | assembled from the same modules, **not run** |
+| Non-production, K3s, MinIO, C3 | **Run on the same lab host** with SOK 3.2.0: cluster manager, 3 indexers, 3 search heads with an elected captain, deployer and Monitoring Console; App Framework app push; ingestion through an indexer and search through the search head cluster; replication; Monitoring Console overview; SmartStore objects in MinIO; scale-out to 4 indexers; one indexer pod restart (cluster status checked). Not confirmed: the app listing on every indexer and the search count after the restart |
+| M4 | assembled from the same modules, **not run** |
 | AKS, EKS, GKE, OpenShift | platform notes recalled from the docs, **not run** |
 | AWS S3, GCS, other stores | backend notes recalled from the docs, **not run**; provider values and the GCS credential key name are placeholders |
 | Production | a DRAFT banner and a list of questions to close; **no values**, and it needs review by a Splunk Operator subject-matter expert |
@@ -76,7 +77,7 @@ The 20 tests check that every combination of environment, platform, backend and 
 
 - On cloud backends the tests and checklist sections still mention MinIO and `mc` in a few commands; fix them by hand.
 - Azure Blob as a SmartStore backend is not offered: support for the release in use is unconfirmed.
-- Nothing beyond the baseline has been run on a real cluster.
+- Nothing beyond the S1 and C3 paths on K3s with MinIO has been run on a real cluster. HEC and S2S on C3 are optional and not run.
 
 ## Proposing it to the ecosystem repository
 

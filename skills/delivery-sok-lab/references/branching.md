@@ -2,7 +2,7 @@
 
 Status: draft | Version: 0.1 | Reviewed: 2026-11-11 | Maintainer: delivery
 
-The baseline (non-production, `k3s`, `minio`, `s1`) is MEASURED: it was run on a single Ubuntu host with SOK 3.2.0. Every other row is assembled from the same modules and has not been run.
+The baseline (non-production, `k3s`, `minio`, `s1`) and the C3 path on the same host (`k3s`, `minio`, `c3`) are MEASURED: both were run on a single Ubuntu host with SOK 3.2.0. Every other row is assembled from the same modules and has not been run.
 
 | Answer | Effect on the assembled runbook | State |
 |---|---|---|
@@ -14,7 +14,8 @@ The baseline (non-production, `k3s`, `minio`, `s1`) is MEASURED: it was run on a
 | `smartstore = aws, gcs, other` | section 2 replaced by `assets/backends/<backend>.md`; `endpoint`, `provider`, `storageType` and bucket paths become placeholders; the MinIO namespace leaves teardown | `[UNVERIFIED]` |
 | `credentials = identity` | `secretRef: s3-secret` lines become a comment | `[UNVERIFIED]` |
 | `architecture = s1` | section 5 plus the S1 tests, resilience test and HA note | MEASURED up to the Standalone, UI and `provider` fix |
-| `architecture = c3` or `m4` | section 6 or 7 plus section 8 (App Framework); S1-only subsections dropped; namespace becomes `splunk-c3` or `splunk-m4` | not run |
+| `architecture = c3` | section 6 plus section 8 (App Framework); S1-only subsections dropped; the C3 ingestion test and the C3 checklist commands are kept; namespace becomes `splunk-c3` | MEASURED on K3s with MinIO (see the README for what was run) |
+| `architecture = m4` | section 7 plus section 8 (App Framework); S1-only and C3-only subsections dropped; namespace becomes `splunk-m4` | not run |
 
 ## Known gaps in the assembler
 

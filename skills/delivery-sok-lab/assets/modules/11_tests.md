@@ -115,3 +115,72 @@ S1 is one Splunk instance in one pod on one node, so the restart test above work
 - **Data lifetime is tied to the PVCs.** `kubectl delete namespace splunk-s1`, or a `helm uninstall` followed by PVC cleanup, deletes the data.
 
 So S1 shows that the operator can self-heal a pod. It does not show availability or durability; use C3 or M4 for that.
+
+### C3 ingestion and search test
+
+The S1 `collect` test below does not suit C3. The `lab` index is defined on the cluster manager and pushed to the indexers, so a `collect` run from a search head can fail with "index not found". For C3, load test events directly into one indexer and search them through the search head cluster.
+
+**If you reconnect over SSH**, shell variables are lost. Set these again first:
+
+```bash
+export KUBECONFIG=~/.kube/config
+NS=splunk-c3
+```
+
+```bash
+PW=$(kubectl -n $NS get secret splunk-$NS-secret -o jsonpath='{.data.password}' | base64 -d)
+echo ${#PW}
+```
+
+The count should be greater than 0 (about 24). `PW` is the `admin` password for this deployment.
+
+**Step 1: Create 100 test events inside indexer 0**
+
+```bash
+kubectl -n $NS exec splunk-idx1-indexer-0 -- bash -c 'for i in $(seq 1 100); do echo "$(date -d "-$i min" "+%Y-%m-%d %H:%M:%S") host=sok-lab message=\"lab test event $i\""; done > /tmp/lab.log; wc -l /tmp/lab.log'
+```
+
+Expect `100 /tmp/lab.log`.
+
+**Step 2: Index them into `lab`**
+
+```bash
+kubectl -n $NS exec splunk-idx1-indexer-0 -- /opt/splunk/bin/splunk add oneshot /tmp/lab.log -index lab -sourcetype lab:test -auth admin:$PW
+```
+
+Expect `Oneshot '/tmp/lab.log' added`.
+
+**Step 3: Open the search head UI**
+
+```bash
+kubectl -n $NS port-forward svc/splunk-shc1-search-head-service 8000:8000 >/dev/null 2>&1 &
+sleep 2
+```
+
+If you reach the VM over SSH, open a tunnel from your laptop with `ssh -L 8000:127.0.0.1:8000 <your-ssh-login>`. Browse to `http://127.0.0.1:8000` and log in as `admin` with the value of `$PW` (`echo $PW` on the VM).
+
+**Step 4: Search**
+
+In **Search & Reporting**, set the time range to **All time** and run each search in the same search bar, one after the other:
+
+```
+index=lab | stats count by sourcetype
+```
+
+Expect one row, `lab:test`, with a count of 100.
+
+```
+index=lab | stats count by splunk_server
+```
+
+The total stays 100. A single row for `splunk-idx1-indexer-0` is normal, because the events were entered there and its copy is the one searched. This search does not prove replication; step 5 does.
+
+**Step 5: Confirm replication**
+
+```bash
+kubectl -n $NS exec -it splunk-cm-cluster-manager-0 -- /opt/splunk/bin/splunk show cluster-status -auth admin:$PW
+```
+
+Expect replication factor and search factor met, all data searchable, and the same bucket count on all three indexers, one higher than before the test. The new bucket was created on every indexer, which shows the cluster replicated it.
+
+Stop the port-forward when you are done with `kill %1`. HEC and S2S are optional for C3: adding an HEC token needs a `helm upgrade` and a rolling restart of the indexers. For the S2S NodePort and the SmartStore check, use the S1 quick test sections above.

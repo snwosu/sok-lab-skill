@@ -193,9 +193,16 @@ def build(answers):
                 text = text.replace("splunk-s1", f"splunk-{arch}")
             if item in ("08_c3", "09_m4"):
                 text = "\n".join(l for l in text.splitlines() if "S1-only lab" not in l) + "\n"
-            if item == "11_tests" and arch != "s1":
-                text = drop_subsections(text, ["S1 quick test data", "S1 resilience test",
-                                               "Why S1 has no high availability"])
+            if item == "11_tests":
+                drop = []
+                if arch != "s1":
+                    drop += ["S1 quick test data", "S1 resilience test", "Why S1 has no high availability"]
+                if arch != "c3":
+                    drop.append("C3 ingestion and search test")
+                if drop:
+                    text = drop_subsections(text, drop)
+            if item == "12_checklist" and arch != "c3":
+                text = drop_subsections(text, ["How to check each C3 item"])
             if item == "14_teardown" and platform != "k3s":
                 text = drop_k3s_teardown(text)
             if store != "minio":

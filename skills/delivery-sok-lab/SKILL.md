@@ -3,12 +3,12 @@ name: delivery-sok-lab
 description: Generate a Splunk Operator for Kubernetes (SOK) deployment runbook (S1 standalone, C3 or M4 via Helm) tailored to the situation. Asks first whether it is non-production or production, whether it is for a customer, which Kubernetes platform (K3s lab host, AKS, EKS, GKE, OpenShift) and which SmartStore backend (MinIO lab, AWS S3, GCS), then assembles the runbook. Use when the user asks for a SOK lab, a Splunk Operator runbook, a SmartStore on S3 or GCS setup for Kubernetes, or to adapt the SOK lab runbook for a customer.
 mcp_dependencies:
   - filesystem-artifacts
-version: 0.1.0
+version: 0.2.0
 ---
 
 # SOK lab and deployment runbook
 
-Status: draft. The baseline (non-production, K3s on one Linux host, MinIO, S1) is the runbook that was run on a real lab host. Every other branch is assembled from the same modules plus short variant notes that are **not yet validated**; the assembled output marks them `[UNVERIFIED]`.
+Status: draft. The baseline (non-production, K3s on one Linux host, MinIO, S1) and the C3 path on the same host are the runbook that was run on a real lab host. Every other branch is assembled from the same modules plus short variant notes that are **not yet validated**; the assembled output marks them `[UNVERIFIED]`.
 
 ## Workflow
 

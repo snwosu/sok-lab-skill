@@ -61,6 +61,23 @@ class BranchTest(unittest.TestCase):
         self.assertNotIn("### S1 resilience test", text)
         self.assertNotIn("### Why S1 has no high availability", text)
 
+    def test_c3_carries_lab_fixes(self):
+        text, _ = build(architecture="c3")
+        self.assertIn("### C3 ingestion and search test", text)
+        self.assertIn("### How to check each C3 item", text)
+        self.assertIn("/opt/splunk/bin/splunk show shcluster-status", text)
+        self.assertIn("splunk-shc1-search-head-0 -- /opt/splunk/bin/splunk show shcluster-status", text)
+        self.assertIn('limits:   { cpu: "4",    memory: "6Gi" }', text)
+        self.assertIn("cat > c3-values.yaml <<'EOF'", text)
+        self.assertNotIn("mc alias set", text)
+        self.assertNotIn("dl.min.io", text)
+
+    def test_c3_only_subsections_dropped_elsewhere(self):
+        for arch in ("s1", "m4"):
+            text, _ = build(architecture=arch)
+            self.assertNotIn("### C3 ingestion and search test", text)
+            self.assertNotIn("### How to check each C3 item", text)
+
     def test_m4_selected(self):
         text, _ = build(architecture="m4")
         self.assertIn("## 7. M4", text)
