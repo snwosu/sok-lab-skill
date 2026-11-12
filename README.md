@@ -64,7 +64,6 @@ The 20 tests check that every combination of environment, platform, backend and 
 | `skills/delivery-sok-lab/assets/backends/` | replacements for the MinIO section |
 | `skills/delivery-sok-lab/scripts/` | `assemble_runbook.py` |
 | `skills/delivery-sok-lab/tests/` | unit tests |
-| `PR_NOTES.md` | notes for proposing the skill to the ecosystem repository |
 
 ## Rules that apply
 
