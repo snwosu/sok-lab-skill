@@ -78,7 +78,3 @@ The 20 tests check that every combination of environment, platform, backend and 
 - On cloud backends the tests and checklist sections still mention MinIO and `mc` in a few commands; fix them by hand.
 - Azure Blob as a SmartStore backend is not offered: support for the release in use is unconfirmed.
 - Nothing beyond the S1 and C3 paths on K3s with MinIO has been run on a real cluster. HEC and S2S on C3 are optional and not run.
-
-## Proposing it to the ecosystem repository
-
-See [`PR_NOTES.md`](PR_NOTES.md). Open question for its maintainers: whether an SOK runbook is in scope for a repository about cloud migrations.
